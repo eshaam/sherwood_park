@@ -1,0 +1,54 @@
+<!-- app/views/news/show.html.erb -->
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><%= link_to "Home", root_path %></li>
+          <li class="breadcrumb-item"><%= link_to "News", news_index_path %></li>
+          <li class="breadcrumb-item active" aria-current="page"><%= @news.title %></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-lg-8 offset-lg-2">
+      <article class="bg-white rounded shadow-sm p-3 p-md-4">
+        <h1 class="mb-3"><%= @news.title %></h1>
+        
+        <div class="d-flex align-items-center text-muted mb-4">
+          <i class="bi bi-calendar-event me-2"></i>
+          <span><%= @news.published_at.strftime("%B %d, %Y") %></span>
+        </div>
+        
+        <% if @news.image.present? %>
+          <div class="text-center mb-4">
+            <%= image_tag @news.image.url, class: "img-fluid rounded", alt: @news.title %>
+          </div>
+        <% end %>
+        
+        <div class="news-content mb-4">
+          <%= raw @news.content %>
+        </div>
+        
+        <% if @news.document.present? %>
+          <div class="card mb-4">
+            <div class="card-body">
+              <h5 class="card-title">Attached Document</h5>
+              <%= link_to news.document.url, class: "btn btn-primary", target: "_blank" do %>
+                <i class="bi bi-file-earmark-text me-2"></i> Download Document
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+        
+        <div class="mt-4 pt-3 border-top">
+          <%= link_to news_index_path, class: "btn btn-outline-secondary" do %>
+            <i class="bi bi-arrow-left me-2"></i> Back to News
+          <% end %>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>

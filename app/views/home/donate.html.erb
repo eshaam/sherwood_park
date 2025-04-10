@@ -1,0 +1,83 @@
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-4">
+      <div class="col-md-8">
+        <h2 class="text-success">Make a Difference with Your Donation</h2>
+        <p class="lead text-muted">Your support enables Sherwood Park Special Care Center to continue offering vital care and services to children and adults with special needs.</p>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+         <%= form_tag "https://sandbox.payfast.co.za/eng/process", method: :post, id: "payfastForm" do %>
+            <h5 class="mb-4 text-success">Donation Details</h5>
+
+            <div class="mb-3">
+              <%= label_tag :name, "Full Name", class: "form-label text-success" %>
+              <%= text_field_tag :name, nil, class: "form-control", placeholder: "John Doe", required: true %>
+            </div>
+
+            <div class="mb-3">
+              <%= label_tag :email, "Email Address", class: "form-label text-success" %>
+              <%= email_field_tag :email_address, nil, class: "form-control", placeholder: "you@example.com", required: true %>
+            </div>
+
+            <div class="mb-3">
+              <%= label_tag :amount, "Donation Amount (ZAR)", class: "form-label text-success" %>
+              <%= number_field_tag :amount, nil, class: "form-control", placeholder: "e.g. 200", min: 10, required: true %>
+            </div>
+
+            <%= hidden_field_tag :merchant_id, Rails.application.credentials.payfast_merchant_id %>
+            <%= hidden_field_tag :merchant_key, Rails.application.credentials.payfast_merchant_key %>
+            <%= hidden_field_tag :return_url, donation_success_url %>
+            <%= hidden_field_tag :cancel_url, donation_fail_url %>
+            <%= hidden_field_tag :notify_url, payfast_notify_url %>
+            <%= hidden_field_tag :item_name, "Donation" %>
+            <%= hidden_field_tag :session_id, session.id %>
+
+
+            <div class="alert alert-info mt-4">
+              You will be redirected to PayFast to complete your secure payment.
+            </div>
+
+            <div class="d-grid mt-3">
+              <%= submit_tag "Donate via PayFast", class: "btn btn-success btn-lg" , 
+        onclick: "saveDonation(event)"%>
+            </div>
+          <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function saveDonation(event) {
+  event.preventDefault();
+  document.querySelector('input[type="submit"]').disabled = true;
+
+  // Create a separate form to save the donation data
+  fetch('<%= donations_path %>', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'X-CSRF-Token': document.querySelector("meta[name='csrf-token']").content
+    },
+    body: new URLSearchParams({
+      'name': document.getElementById('name').value,
+      'email_address': document.getElementById('email_address').value,
+      'amount': document.getElementById('amount').value,
+      'session_id': document.getElementById('session_id').value
+    })
+  })
+  .then(response => {
+    if (response.ok) {
+      // Now submit the form to PayFast
+      document.getElementById('payfastForm').submit();
+    }
+  });
+}
+</script>

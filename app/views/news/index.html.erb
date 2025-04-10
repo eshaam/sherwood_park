@@ -1,0 +1,44 @@
+<!-- app/views/news/index.html.erb -->
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">News</h1>
+    </div>
+  </div>
+  
+  <div class="row">
+    <% @news.each do |news| %>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <% if news.image.present? %>
+            <%= image_tag news.image.url, class: "card-img-top", alt: news.title %>
+          <% else %>
+            <div class="bg-light text-center py-5">
+              <i class="bi bi-newspaper fs-1 text-secondary"></i>
+            </div>
+          <% end %>
+          
+          <div class="card-body">
+            <h5 class="card-title"><%= link_to news.title, news_path(news), class: "text-decoration-none text-dark" %></h5>
+            <p class="card-text text-muted small">
+              <i class="bi bi-calendar-event"></i> <%= news.published_at.strftime("%B %d, %Y") %>
+            </p>
+            <p class="card-text"><%= truncate(strip_tags(news.content), length: 150) %></p>
+          </div>
+          
+          <div class="card-footer bg-white border-top-0">
+            <%= link_to "Read more", news_path(news), class: "btn btn-outline-primary btn-sm" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  
+  <% if @news.empty? %>
+    <div class="row">
+      <div class="col-12 text-center py-5">
+        <p class="text-muted">No news articles available at this time.</p>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,29 @@
+<div class="container">
+    <div class="thank-you-section">
+      <h1 class="text-success">Thank You, <%= @donation.name %>!</h1>
+      <p class="lead">We sincerely appreciate your generous donation of ZAR <%= @donation.amount %>. Your support helps us continue our mission.</p>
+      <p>Would you like to inspire others to contribute? Share your support on social media:</p>
+      <div class="social-share">
+        <!-- Facebook Share -->
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.sherwoodpark.org.za/" target="_blank" class="facebook">
+          <i class="fab fa-facebook-f"></i> Share on Facebook
+        </a>
+        <!-- Twitter Share -->
+        <a href="https://twitter.com/intent/tweet?url=https://www.sherwoodpark.org.za/&text=I just donated to Sherwood Park Special Care Centre. Join me in supporting this great cause!" target="_blank" class="twitter">
+          <i class="fab fa-twitter"></i> Share on Twitter
+        </a>
+        <!-- LinkedIn Share -->
+        <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://www.sherwoodpark.org.za/&title=Support Sherwood Park Special Care Centre&summary=Join me in supporting Sherwood Park Special Care Centre." target="_blank" class="linkedin">
+          <i class="fab fa-linkedin-in"></i> Share on LinkedIn
+        </a>
+        <!-- WhatsApp Share -->
+        <a href="https://api.whatsapp.com/send?text=I just donated to Sherwood Park Special Care Centre. Join me in supporting this great cause! https://www.sherwoodpark.org.za/" target="_blank" class="whatsapp">
+          <i class="fab fa-whatsapp"></i> Share on WhatsApp
+        </a>
+      </div>
+      <div class="mt-4">
+        <a href="<% root_url%>" class="btn btn-primary">Return to Home Page</a>
+      </div>
+    <hr>
+    </div>
+  </div>

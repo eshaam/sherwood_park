@@ -1,0 +1,13 @@
+toolbar:
+  - formatselect | bold italic underline strikethrough | alignleft aligncenter alignright | bullist numlist outdent indent | link image media | removeformat code
+plugins:
+  - image
+  - link
+  - lists
+  - advlist
+  - code
+  - media
+  - table
+height: 400
+menubar: false
+images_upload_url: '/admin/tinymce_assets'

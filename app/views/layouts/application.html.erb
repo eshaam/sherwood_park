@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+  <head>
+<% if @news.present? && controller_name == 'news' && action_name == 'show' %>
+  <title><%= @news.title %> | Your Site Name</title>
+  <meta name="description" content="<%= strip_tags(@news.content).truncate(160) %>">
+  <link rel="canonical" href="<%= news_url(@news) %>" />
+<% else %>
+     <title><%= controller_name %> | Sherwood Park Special Care Centre</title>
+  <meta name="description" content="<%= controller_name %> | Sherwood Park Special Care Centre">
+<% end %>    
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .thank-you-section {
+          margin-top: 50px;
+          text-align: center;
+        }
+        .social-share {
+          margin-top: 20px;
+        }
+        .social-share a {
+          margin: 0 10px;
+          color: #fff;
+          padding: 10px 15px;
+          border-radius: 5px;
+          text-decoration: none;
+        }
+        .social-share .facebook { background-color: #3b5998; }
+        .social-share .twitter { background-color: #1da1f2; }
+        .social-share .linkedin { background-color: #0077b5; }
+        .social-share .whatsapp { background-color: #25d366; }
+
+        .failure-section {
+          margin-top: 50px;
+          text-align: center;
+        }
+        // Featured News Styles
+        .news-date {
+          font-size: 0.85rem;
+          color: #6c757d;
+        }
+
+        .featured-badge {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          z-index: 1;
+        }
+
+        .news-card {
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          height: 100%;
+        }
+
+        .news-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-img-container {
+          height: 200px;
+          overflow: hidden;
+        }
+
+        .card-img-container img {
+          object-fit: cover;
+          height: 100%;
+          width: 100%;
+        }
+
+        .card-body {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .card-text {
+          flex-grow: 1;
+        }
+
+        .main-featured {
+          position: relative;
+          overflow: hidden;
+          border-radius: 0.5rem;
+        }
+
+        .main-featured-img {
+          height: 400px;
+          object-fit: cover;
+          width: 100%;
+        }
+
+        .main-featured-content {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+          color: white;
+          padding: 2rem 1.5rem 1.5rem;
+        }
+
+        .main-featured-badge {
+          position: absolute;
+          top: 20px;
+          right: 20px;
+        }
+         .hero-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/api/placeholder/1200/400');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 8rem 0;
+      margin-bottom: 2rem;
+    }
+    
+    .staff-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 100%;
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    .staff-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .history-section {
+      background-color: #f8f9fa;
+      padding: 4rem 0;
+      margin: 3rem 0;
+      border-radius: 10px;
+    }
+    
+    .timeline {
+      position: relative;
+      padding: 0 0 0 1rem;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      width: 2px;
+      background: #0d6efd;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      margin-left: 3px;
+    }
+    
+    .timeline-item {
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #0d6efd;
+      left: -0.5rem;
+      top: 0.5rem;
+    }
+    
+    .call-to-action {
+      background: linear-gradient(135deg, #0d6efd, #0099ff);
+      color: white;
+      border-radius: 10px;
+      padding: 3rem;
+      margin: 3rem 0;
+    }
+    
+    .section-title {
+      position: relative;
+      margin-bottom: 2.5rem;
+      font-weight: 700;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 70px;
+      height: 3px;
+      background: #0d6efd;
+      bottom: -10px;
+      left: 0;
+    }
+      </style>
+  </head>
+
+  <body>
+      <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
+      <div class="container">
+        <%= link_to "Sherwood Park Special Care Centre", root_path, class: "navbar-brand fw-bold text-success" %>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <%= link_to "Home", root_path, class: "nav-link text-dark" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "About", about_path, class: "nav-link text-dark" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "News", news_index_path, class: "nav-link text-dark" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Contact", contact_path, class: "nav-link text-dark" %>
+            </li>
+
+            <li class="nav-item">
+              <%= link_to "Donate", donate_path, class: "btn btn-success ms-3" %>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  
+    
+    <%= render "shared/flash_messages" %>
+
+
+    <%= yield %>
+<footer class="bg-dark text-light pt-5 pb-4">
+  <div class="container text-center text-md-start">
+    <div class="row">
+      <!-- About Section -->
+      <div class="col-md-4 col-lg-4 col-xl-4 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold">About Us</h5>
+        <p>
+          Sherwood Park Special Care Centre is dedicated to providing support and education to special needs children and their families across the Cape Flats, including Athlone, Hanover Park, Manenberg, Bonteheuwel, and Heideveld.
+        </p>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold">Quick Links</h5>
+        <p><a href="<%= root_path %>" class="text-light">Home</a></p>
+        <p><a href="<%= about_path %>" class="text-light">About Us</a></p>
+        <p><a href="<%= news_index_path %>" class="text-light">News</a></p>
+        <p><a href="<%= contact_path %>" class="text-light">Contact</a></p>
+      </div>
+
+      <!-- Social Media Links -->
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold">Follow Us</h5>
+        <p>
+          <a href="https://www.facebook.com/SherwoodParkSpecialCareCentre" class="text-light me-4"><i class="fab fa-facebook-f"></i> Facebook</a>
+        </p>
+        <p>
+          <a href="https://twitter.com/SherwoodParkSCC" class="text-light me-4"><i class="fab fa-twitter"></i> Twitter</a>
+        </p>
+        <p>
+          <a href="https://www.instagram.com/SherwoodParkSCC" class="text-light me-4"><i class="fab fa-instagram"></i> Instagram</a>
+        </p>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold">Contact</h5>
+        <p><i class="fas fa-home mr-3"></i> 4th Ave, Sherwood Park, Manenberg, 2309, Western Cape</p>
+        <p><i class="fas fa-envelope mr-3"></i> info@sherwoodpark.org.za</p>
+        <p><i class="fas fa-phone mr-3"></i> 021 692-3700</p>
+      </div>
+    </div>
+
+    <!-- Copyright Section -->
+    <div class="row mt-3">
+      <div class="col-md-12 text-center">
+        <p>&copy; 2025 Sherwood Park Special Care Centre. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>

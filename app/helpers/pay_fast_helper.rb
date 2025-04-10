@@ -1,0 +1,2 @@
+module PayFastHelper
+end

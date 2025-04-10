@@ -1,0 +1,99 @@
+<div class="hero-section bg-success text-white py-5 mb-5">
+  <div class="container text-center">
+    <h1 class="display-3 fw-bold">Contact Us</h1>
+    <p class="lead">Get in touch with Sherwood Park Special Care Centre</p>
+  </div>
+</div>
+
+<div class="container mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow">
+        <div class="card-body p-4 p-md-5">
+          <div class="text-center mb-4">
+            <h2 class="fw-bold">Send us a message</h2>
+            <p class="text-muted">We'd love to hear from you!</p>
+          </div>
+          
+          <%= form_with model: @contact, url: contacts_path, local: true, class: "needs-validation" do |form| %>
+            <% if @contact.errors.any? %>
+              <div class="alert alert-danger">
+                <ul class="mb-0">
+                  <% @contact.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+            
+            <div class="row g-3">
+              <div class="col-md-6 mb-3">
+                <%= form.label :name, class: "form-label" %>
+                <%= form.text_field :name, class: "form-control", placeholder: "Your Name", required: true %>
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <%= form.label :email, class: "form-label" %>
+                <%= form.email_field :email, class: "form-control", placeholder: "Your Email", required: true %>
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <%= form.label :phone, class: "form-label" %>
+              <%= form.telephone_field :phone, class: "form-control", placeholder: "Your Phone Number (Optional)" %>
+            </div>
+            
+            <div class="mb-3">
+              <%= form.label :subject, class: "form-label" %>
+              <%= form.text_field :subject, class: "form-control", placeholder: "Subject", required: true %>
+            </div>
+            
+            <div class="mb-4">
+              <%= form.label :message, class: "form-label" %>
+              <%= form.text_area :message, class: "form-control", rows: 6, placeholder: "Your Message", required: true %>
+            </div>
+            
+            <div class="d-grid">
+              <%= form.submit "Send Message", class: "btn btn-success btn-lg" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+      
+      <div class="card mt-4 shadow">
+        <div class="card-body p-4">
+          <div class="row">
+            <div class="col-md-6 mb-3 mb-md-0">
+              <h3 class="h5 fw-bold">Contact Information</h3>
+              <ul class="list-unstyled">
+                <li class="mb-2">
+                  <i class="bi bi-geo-alt me-2"></i> Sherwood Park Special Care Centre
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-envelope me-2"></i> 
+                  <a href="mailto:care@sherwoodpark.org.za" class="text-decoration-none">care@sherwoodpark.org.za</a>
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-telephone me-2"></i> 
+                  <a href="tel:0216923700" class="text-decoration-none">021 692-3700</a>
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-info-circle me-2"></i> NPO No. 004-515
+                </li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <h3 class="h5 fw-bold">Follow Us</h3>
+              <div class="d-flex gap-3 fs-4">
+                <a href="#" class="text-decoration-none"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="text-decoration-none"><i class="bi bi-twitter"></i></a>
+                <a href="#" class="text-decoration-none"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="text-decoration-none"><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

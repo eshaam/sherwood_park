@@ -1,0 +1,164 @@
+<!-- Hero Banner -->
+<section class="bg-success text-white text-center py-5">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Welcome to Sherwood Park Special Care Center</h1>
+    <p class="lead">Empowering children and adults with special needs through love, support, and community programs.</p>
+    <%= link_to "Get Involved", donate_path, class: "btn btn-light btn-lg mt-3" %>
+  </div>
+</section>
+
+
+<!-- Programs Section -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="mb-4">Our Programs</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body">
+            <h5 class="card-title text-success">Therapeutic Support</h5>
+            <p class="card-text">Personalized therapy sessions to promote development and emotional wellbeing.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body">
+            <h5 class="card-title text-success">Day Programs</h5>
+            <p class="card-text">Interactive and inclusive activities for all ages and needs.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body">
+            <h5 class="card-title text-success">Family Services</h5>
+            <p class="card-text">Workshops, counseling, and resources to support families and caregivers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Mission Section -->
+<section class="py-5 bg-white">
+  <div class="container text-center">
+    <h2 class="mb-4 text-success">Our Mission</h2>
+    <p class="lead">At Sherwood Park, we believe in creating a compassionate and inclusive environment where every individual can thrive with dignity and purpose.</p>
+    <%= link_to "Learn More", about_path, class: "btn btn-success btn-lg mt-3" %>
+  </div>
+</section>
+
+<!-- app/views/home/index.html.erb -->
+<div class="container py-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="fw-bold border-bottom pb-3">Featured News</h2>
+    </div>
+  </div>
+
+  <% if @featured_news.present? %>
+    <!-- Main Featured Article -->
+    <div class="row mb-5">
+      <div class="col-12">
+        <div class="main-featured">
+          <% if @featured_news.first.image.present? %>
+            <%= image_tag @featured_news.first.image.url, alt: @featured_news.first.title, class: "main-featured-img" %>
+          <% else %>
+            <img src="https://via.placeholder.com/1200x400" alt="<%= @featured_news.first.title %>" class="main-featured-img">
+          <% end %>
+          <span class="badge bg-danger main-featured-badge">Featured</span>
+          <div class="main-featured-content">
+            <div class="news-date mb-2">
+              <i class="bi bi-calendar3"></i> <%= @featured_news.first.published_at.strftime("%B %d, %Y") %>
+            </div>
+            <h3 class="fw-bold"><%= @featured_news.first.title %></h3>
+            <p class="mb-3"><%= truncate(strip_tags(@featured_news.first.content), length: 150) %></p>
+            <%= link_to "Read More", news_path(@featured_news.first), class: "btn btn-primary" %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secondary Featured Articles -->
+    <% if @featured_news.size > 1 %>
+      <div class="row g-4">
+        <% @featured_news.offset(1).limit(2).each do |news| %>
+          <div class="col-md-6">
+            <div class="card news-card shadow-sm">
+              <span class="badge bg-danger featured-badge">Featured</span>
+              <div class="card-img-container">
+                <% if news.image.present? %>
+                  <%= image_tag news.image.url, alt: news.title, class: "card-img-top" %>
+                <% else %>
+                  <img src="https://via.placeholder.com/600x300" alt="<%= news.title %>" class="card-img-top">
+                <% end %>
+              </div>
+              <div class="card-body">
+                <div class="news-date mb-2">
+                  <i class="bi bi-calendar3"></i> <%= news.published_at.strftime("%B %d, %Y") %>
+                </div>
+                <h5 class="card-title fw-bold"><%= news.title %></h5>
+                <p class="card-text"><%= truncate(strip_tags(news.content), length: 120) %></p>
+                <%= link_to "Read More", news_path(news), class: "btn btn-outline-primary" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+    
+    <div class="row mt-4">
+      <div class="col-12 text-center">
+        <%= link_to news_index_path, class: "btn btn-link text-decoration-none" do %>
+          View All News <i class="bi bi-arrow-right"></i>
+        <% end %>
+      </div>
+    </div>
+  <% else %>
+    <div class="row">
+      <div class="col-12 text-center py-5">
+        <p class="text-muted">No featured news available at this time.</p>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<!-- Get Involved -->
+<section id="get-involved" class="py-5 bg-success text-white">
+  <div class="container text-center">
+    <h2 class="mb-4">Get Involved</h2>
+    <p class="lead">Volunteer, donate, or participate in one of our community events. Your support makes a difference.</p>
+    <%= link_to "Donate Now", donate_path, class: "btn btn-light btn-lg me-2" %>
+    <%= link_to "Volunteer", contact_path, class: "btn btn-outline-light btn-lg" %>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-6">
+        <h3 class="mb-4 text-success">Subscribe to Our Newsletter</h3>
+        <p class="text-muted">Stay updated on our programs, events, and inspiring stories from Sherwood Park.</p>
+
+        <%= form_with url: subscribers_path , method: :post, local: true do |f| %>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <%= f.label :name, class: "form-label text-success" %>
+              <%= f.text_field :name, class: "form-control", placeholder: "Your Name" %>
+            </div>
+            <div class="col-md-6">
+              <%= f.label :email, class: "form-label text-success" %>
+              <%= f.email_field :email, class: "form-control", placeholder: "your@email.com" %>
+            </div>
+            <div class="col-12">
+              <%= f.submit "Subscribe", class: "btn btn-success btn-lg w-100 mt-3" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

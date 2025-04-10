@@ -1,0 +1,41 @@
+<% flash.each do |type, message| %>
+  <% 
+    # Map Rails flash types to Bootstrap alert classes
+    bootstrap_class = case type.to_s
+                      when "notice", "success"
+                        "alert-success"
+                      when "alert", "error", "danger"
+                        "alert-danger"
+                      when "warning"
+                        "alert-warning"
+                      when "info"
+                        "alert-info"
+                      else
+                        "alert-secondary"
+                      end
+                        
+    # Set appropriate icon for each message type
+    icon_class = case type.to_s
+                 when "notice", "success"
+                   "bi-check-circle-fill"
+                 when "alert", "error", "danger"
+                   "bi-exclamation-triangle-fill"
+                 when "warning"
+                   "bi-exclamation-circle-fill"
+                 when "info"
+                   "bi-info-circle-fill"
+                 else
+                   "bi-bell-fill"
+                 end
+  %>
+  
+  <div class="alert <%= bootstrap_class %> alert-dismissible fade show d-flex align-items-center shadow-sm border-0" role="alert">
+    <div class="d-flex">
+      <i class="bi <%= icon_class %> me-2 flex-shrink-0" style="font-size: 1.25rem;"></i>
+      <div>
+        <%= message %>
+      </div>
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>
