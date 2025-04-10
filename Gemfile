@@ -50,6 +50,12 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  gem 'capistrano-rails', require: false
+  gem 'capistrano-passenger', require: false
+  gem 'capistrano-rbenv', require: false
+  gem 'capistrano3-puma', require: false
+  gem 'ed25519', require: false
+  gem 'bcrypt_pbkdf', require: false
 end
 
 group :test do
